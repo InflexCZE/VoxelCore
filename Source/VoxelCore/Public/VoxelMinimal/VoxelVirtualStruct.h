@@ -128,7 +128,7 @@ protected:
 	{
 		if constexpr (IsDerivedFromSharedFromThis<T>())
 		{
-			Object->UpdateWeakReferenceInternal(&ReinterpretCastRef<const TSharedPtr<T>>(SharedPtr), static_cast<T*>(SharedPtr.Get()));
+			SharedPointerInternals::EnableSharedFromThis(GetSharedPointerSharedReferencer(SharedPtr), static_cast<T*>(SharedPtr.Get()));
 		}
 	}
 
@@ -160,7 +160,7 @@ private:
 		} \
 		\
 		TSharedRef<VOXEL_THIS_TYPE> SharedRef = StaticCastSharedRef<VOXEL_THIS_TYPE>(MakeSharedCopy_Generic()); \
-		SharedPointerInternals::EnableSharedFromThis(&SharedRef, &SharedRef.Get()); \
+		SharedPointerInternals::EnableSharedFromThis(GetSharedPointerSharedReferencer(SharedRef), &SharedRef.Get()); \
 		return SharedRef; \
 	} \
 	template<typename T> \
@@ -176,7 +176,7 @@ private:
 	}
 
 #define GENERATED_VIRTUAL_STRUCT_BODY_NO_COPY(Parent) \
-	virtual UScriptStruct* PREPROCESSOR_JOIN(Internal_GetStruct, Parent)() const override { return StaticStruct(); } \
+	virtual UScriptStruct* UE_JOIN(Internal_GetStruct, Parent)() const override { return StaticStruct(); } \
 	virtual void Internal_UpdateWeakReferenceInternal(const TSharedPtr<FVoxelVirtualStruct>& SharedPtr) \
 	{ \
 		FVoxelVirtualStruct::Internal_UpdateWeakReferenceInternal(SharedPtr, this); \

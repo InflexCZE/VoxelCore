@@ -61,10 +61,8 @@ FORCEINLINE FIntPoint operator*(const uint32 Value, const FIntPoint& Vector)
 	return FIntPoint(int32(Value)) * Vector;
 }
 
-FIntPoint operator*(const FIntPoint&, float) = delete;
+// FIntPoint * float/double are not deleted: as equally ranked conversions they make the engine's FIntPoint * uint32 ambiguous
 FIntPoint operator*(float, const FIntPoint& V) = delete;
-
-FIntPoint operator*(const FIntPoint&, double) = delete;
 FIntPoint operator*(double, const FIntPoint& V) = delete;
 
 ///////////////////////////////////////////////////////////////////////////////

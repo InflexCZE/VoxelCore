@@ -130,6 +130,17 @@ FORCEINLINE SharedPointerInternals::TReferenceControllerBase<ESPMode::ThreadSafe
 {
 	return ReinterpretCastRef<SharedPointerInternals::TReferenceControllerBase<ESPMode::ThreadSafe>*>(WeakReferencer);
 }
+template<typename SharedPointerType>
+FORCEINLINE auto& GetSharedPointerSharedReferencer(SharedPointerType& SharedPointer)
+{
+	struct FSharedPointer
+	{
+		void* Object;
+		SharedPointerInternals::FSharedReferencer<ESPMode::ThreadSafe> SharedReferencer;
+	};
+	checkStatic(sizeof(FSharedPointer) == sizeof(SharedPointerType));
+	return ReinterpretCastRef<FSharedPointer>(SharedPointer).SharedReferencer;
+}
 
 namespace Voxel::Private
 {

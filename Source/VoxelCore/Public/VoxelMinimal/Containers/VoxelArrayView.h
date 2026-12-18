@@ -129,7 +129,7 @@ public:
 	{
 		CheckInvariants();
 
-		checkfVoxelSlow((Index >= 0) & (Index < Num()),TEXT("Array index out of bounds: %i from an array of size %i"),Index,Num()); // & for one branch
+		checkfVoxelSlow((Index >= 0) & (Index < Num()),TEXT("Array index out of bounds: %lld from an array of size %lld"),int64(Index),int64(Num())); // & for one branch
 	}
 
 	FORCEINLINE bool IsValidSlice(InSizeType Index, InSizeType InNum) const
@@ -475,7 +475,7 @@ template <typename InElementType, typename InSizeType> constexpr bool TIsTArrayV
 template<typename T>
 FORCEINLINE auto MakeVoxelArrayView(T&& Other)
 {
-	if constexpr (TIsArray<std::remove_reference_t<T>>::Value)
+	if constexpr (std::is_array_v<std::remove_reference_t<T>>)
 	{
 		checkStatic(sizeof(Other) < sizeof(T) * MAX_int32);
 

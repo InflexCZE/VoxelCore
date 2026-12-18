@@ -184,7 +184,7 @@ struct Chaos::FTriangleMeshOverlapVisitorNoMTD<void>
 			Tree.GetBounds().GetBox().Min,
 			Tree.GetBounds().GetBox().Max);
 
-		Result->bCullsBackFaceRaycast = true;
+		Result->SetCullsBackFaceRaycast(true);
 
 		INLINE_LAMBDA
 		{

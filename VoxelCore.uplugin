@@ -20,11 +20,6 @@
 			"Name": "VoxelCore",
 			"Type": "Runtime",
 			"LoadingPhase": "PostConfigInit"
-		},
-		{
-			"Name": "VoxelCoreEditor",
-			"Type": "Editor",
-			"LoadingPhase": "Default"
 		}
 	]
 }
