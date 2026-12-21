@@ -183,7 +183,7 @@ void FVoxelDebugDrawerWorldManager::RenderPoints_RenderThread(
 	const TShaderMapRef<FVoxelDebugPointVS> VertexShader(ShaderMap);
 	const TShaderMapRef<FVoxelDebugPointPS> PixelShader(ShaderMap);
 
-	RDG_GPU_STAT_SCOPE(GraphBuilder, VoxelDebugDrawPoints);
+	RDG_EVENT_SCOPE_STAT(GraphBuilder, VoxelDebugDrawPoints, "VoxelDebugDrawPoints");
 
 	GraphBuilder.AddPass(
 		RDG_EVENT_NAME("VoxelDebugDraw Points"),
@@ -289,7 +289,7 @@ void FVoxelDebugDrawerWorldManager::RenderLines_RenderThread(
 		return;
 	}
 
-	const FMatrix Matrix = View.ViewMatrices.GetProjectionMatrix();
+	const FMatrix Matrix = View.ViewMatrices.GetViewToClip();
 
 	FPlane LeftPlane(ForceInit);
 	FPlane RightPlane(ForceInit);
@@ -308,7 +308,7 @@ void FVoxelDebugDrawerWorldManager::RenderLines_RenderThread(
 	const TShaderMapRef<FVoxelDebugLineVS> VertexShader(ShaderMap);
 	const TShaderMapRef<FVoxelDebugLinePS> PixelShader(ShaderMap);
 
-	RDG_GPU_STAT_SCOPE(GraphBuilder, VoxelDebugDrawLines);
+	RDG_EVENT_SCOPE_STAT(GraphBuilder, VoxelDebugDrawLines, "VoxelDebugDrawLines");
 
 	GraphBuilder.AddPass(
 		RDG_EVENT_NAME("VoxelDebugDraw Lines"),
